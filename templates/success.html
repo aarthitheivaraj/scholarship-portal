@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Submitted</title>
+
+<style>
+
+body{
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#3498db,#2c3e50);
+    font-family:Arial,sans-serif;
+}
+
+.success-box{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.check{
+    font-size:80px;
+    color:#2ecc71;
+    animation:pop 0.6s ease;
+}
+
+h1{
+    color:#2c3e50;
+}
+
+p{
+    color:#666;
+}
+
+a{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+    background:#2c3e50;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+a:hover{
+    background:#3498db;
+}
+
+@keyframes pop{
+    0%{
+        transform:scale(0);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="success-box">
+
+<div class="check">✔</div>
+
+<h1>Application Submitted Successfully!</h1>
+
+<p>Your scholarship application has been saved in the database.</p>
+
+<a href="/dashboard">Go to Dashboard</a>
+
+</div>
+
+</body>
+</html>

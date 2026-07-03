@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        body{
+            font-family:Arial,sans-serif;
+            background:#f4f6f9;
+            margin:0;
+            padding:0;
+        }
+
+        nav{
+            background:#2c3e50;
+            padding:15px;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:15px;
+            font-weight:bold;
+        }
+
+        .container{
+            width:90%;
+            margin:30px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align:center;
+            color:#2c3e50;
+            margin-bottom:20px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        table, th, td{
+            border:1px solid #ccc;
+        }
+
+        th{
+            background:#3498db;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            padding:12px;
+            text-align:center;
+        }
+
+        .pending{
+            color:orange;
+            font-weight:bold;
+        }
+
+        .approved{
+            color:green;
+            font-weight:bold;
+        }
+
+        .rejected{
+            color:red;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="/home">Home</a>
+    <a href="/scholarships">Scholarships</a>
+    <a href="/apply">Apply</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/contact">Contact</a>
+    <a href="/logout">Logout</a>
+</nav>
+
+<div class="container">
+    <h2>Application Dashboard</h2>
+
+    {% if students %}
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Register No</th>
+            <th>Email</th>
+            <th>Scholarship</th>
+            <th>Status</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.fullname }}</td>
+            <td>{{ student.regno }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.scholarship }}</td>
+            <td>
+                {% if student.status == 'Pending' %}
+                    <span class="pending">{{ student.status }}</span>
+                {% elif student.status == 'Approved' %}
+                    <span class="approved">{{ student.status }}</span>
+                {% elif student.status == 'Rejected' %}
+                    <span class="rejected">{{ student.status }}</span>
+                {% else %}
+                    {{ student.status }}
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p style="text-align:center;">No applications found.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

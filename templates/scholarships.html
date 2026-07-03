@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scholarships</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+@media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+}
+
+nav{
+    background:#2c3e50;
+    padding:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:15px;
+    font-weight:bold;
+    position:relative;
+    padding-bottom:4px;
+    transition:0.3s;
+}
+
+nav a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:0;
+    height:2px;
+    background:#f1c40f;
+    transition:width .3s ease;
+}
+
+nav a:hover{
+    color:#f1c40f;
+    letter-spacing:1px;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+h1{
+    text-align:center;
+    color:#2c3e50;
+    margin-top:20px;
+    opacity:0;
+    transform:translateY(15px);
+    animation:riseIn .6s ease forwards;
+    animation-delay:.1s;
+}
+
+.search-box{
+    max-width:420px;
+    margin:10px auto 20px;
+    opacity:0;
+    transform:translateY(15px);
+    animation:riseIn .6s ease forwards;
+    animation-delay:.25s;
+}
+
+.search-inner{
+    display:flex;
+    align-items:center;
+    background:white;
+    border-radius:30px;
+    padding:6px 8px 6px 18px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.1);
+    transition:box-shadow .3s ease, transform .3s ease;
+}
+
+.search-inner:focus-within{
+    box-shadow:0 8px 24px rgba(241,196,15,0.45);
+    transform:translateY(-2px);
+}
+
+.search-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    padding:10px 8px;
+    font-size:14px;
+    color:#2c3e50;
+}
+
+.search-icon{
+    width:20px;
+    height:20px;
+    color:#3498db;
+    flex-shrink:0;
+    transition:transform .3s ease, color .3s ease;
+}
+
+.search-inner:focus-within .search-icon{
+    transform:scale(1.15) rotate(-8deg);
+    color:#f1c40f;
+}
+
+.no-results{
+    text-align:center;
+    color:#8a96a3;
+    font-size:14px;
+    display:none;
+    margin:-8px 0 10px;
+}
+
+.filters{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+    opacity:0;
+    transform:translateY(15px);
+    animation:riseIn .6s ease forwards;
+    animation-delay:.4s;
+}
+
+.chip{
+    background:white;
+    border:1.5px solid #dfe3e8;
+    color:#2c3e50;
+    padding:8px 16px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:all .25s ease;
+}
+
+.chip:hover{
+    border-color:#f1c40f;
+    color:#217dbb;
+}
+
+.chip.active{
+    background:#2c3e50;
+    border-color:#2c3e50;
+    color:white;
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    width:280px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    transition:transform 0.3s ease, box-shadow 0.3s ease, opacity .6s ease;
+    opacity:0;
+    transform:translateY(25px);
+}
+
+.card.in-view{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card h3{
+    color:#3498db;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card-icon{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#eaf3fb;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:12px;
+    transition:transform .4s ease, background .3s ease;
+}
+
+.card-icon svg{
+    width:22px;
+    height:22px;
+    color:#3498db;
+    transition:color .3s ease;
+}
+
+.card:hover .card-icon{
+    transform:rotate(-10deg) scale(1.12);
+    background:#fdf3d0;
+}
+
+.card:hover .card-icon svg{
+    color:#f1c40f;
+}
+
+.btn{
+    display:inline-block;
+    background:#3498db;
+    color:white;
+    padding:10px 15px;
+    text-decoration:none;
+    border-radius:5px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .2s ease, box-shadow .2s ease, background .3s ease;
+}
+
+.btn::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-75%;
+    width:50%;
+    height:100%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform:skewX(-20deg);
+    transition:left .6s ease;
+}
+
+.btn:hover{
+    background:#217dbb;
+    transform:translateY(-2px);
+    box-shadow:0 6px 14px rgba(0,0,0,0.2);
+}
+
+.btn:hover::before{
+    left:125%;
+}
+
+footer{
+    background:#2c3e50;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:auto;
+}
+
+@keyframes fadeIn{
+    from{ opacity:0; transform:translateY(15px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+@keyframes riseIn{
+    to{ opacity:1; transform:translateY(0); }
+}
+
+body{
+    animation:fadeIn 0.6s ease-in-out;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/home">Home</a>
+    <a href="/scholarships">Scholarships</a>
+    <a href="/apply">Apply</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/contact">Contact</a>
+    <a href="/logout">Logout</a>
+</nav>
+
+<h1>Available Scholarships</h1>
+
+<div class="search-box">
+    <div class="search-inner">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search Scholarship..." onkeyup="searchScholarship()">
+    </div>
+</div>
+
+<p class="no-results" id="noResults">No scholarships match your search.</p>
+
+<div class="filters">
+    <button class="chip active" data-sort="default">All</button>
+    <button class="chip" data-sort="amount">Highest Amount</button>
+    <button class="chip" data-sort="eligibility">By Eligibility</button>
+</div>
+
+<div class="container" id="scholarshipList">
+
+    <div class="card" data-amount="50000" data-eligibility="CGPA above 8.0">
+        <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 15l-8-4 8-4 8 4-8 4z"></path>
+                <path d="M4 11v5c0 1.5 3.5 3 8 3s8-1.5 8-3v-5"></path>
+            </svg>
+        </div>
+        <h3>Merit Scholarship</h3>
+        <p><b>Amount:</b> ₹50,000</p>
+        <p><b>Eligibility:</b> CGPA above 8.0</p>
+        <a href="/apply" class="btn">Apply Now</a>
+    </div>
+
+    <div class="card" data-amount="75000" data-eligibility="Female students in STEM">
+        <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M12 12v8"></path>
+                <path d="M9 17h6"></path>
+            </svg>
+        </div>
+        <h3>Women in STEM Scholarship</h3>
+        <p><b>Amount:</b> ₹75,000</p>
+        <p><b>Eligibility:</b> Female students in STEM</p>
+        <a href="/apply" class="btn">Apply Now</a>
+    </div>
+
+    <div class="card" data-amount="40000" data-eligibility="Family income below limit">
+        <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M9 9h1.5a1.5 1.5 0 010 3H9m0 0h1.5a1.5 1.5 0 010 3H9m0-6v6m0-6V8m0 9v1"></path>
+            </svg>
+        </div>
+        <h3>Financial Aid Scholarship</h3>
+        <p><b>Amount:</b> ₹40,000</p>
+        <p><b>Eligibility:</b> Family income below limit</p>
+        <a href="/apply" class="btn">Apply Now</a>
+    </div>
+
+    <div class="card" data-amount="60000" data-eligibility="State/National level players">
+        <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M12 2a10 10 0 100 20 10 10 0 000-20z"></path>
+                <path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path>
+            </svg>
+        </div>
+        <h3>Sports Scholarship</h3>
+        <p><b>Amount:</b> ₹60,000</p>
+        <p><b>Eligibility:</b> State/National level players</p>
+        <a href="/apply" class="btn">Apply Now</a>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Scholarship Portal | Empowering Education
+</footer>
+
+<script>
+const allCards = document.querySelectorAll('.card');
+allCards.forEach((card, i) => {
+    setTimeout(() => card.classList.add('in-view'), 300 + i * 120);
+});
+
+const scholarshipList = document.getElementById('scholarshipList');
+
+function searchScholarship() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let cards = document.getElementsByClassName("card");
+    let noResults = document.getElementById("noResults");
+    let anyVisible = false;
+
+    for(let i=0; i<cards.length; i++){
+        let title = cards[i].getElementsByTagName("h3")[0].innerText.toLowerCase();
+
+        if(title.includes(input)){
+            cards[i].style.display = "block";
+            anyVisible = true;
+        } else {
+            cards[i].style.display = "none";
+        }
+    }
+
+    noResults.style.display = (input && !anyVisible) ? "block" : "none";
+}
+
+const chips = document.querySelectorAll('.chip');
+const originalOrder = [...document.querySelectorAll('.card')];
+
+chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+
+        const sortType = chip.dataset.sort;
+        let sorted = [...document.querySelectorAll('.card')];
+
+        if(sortType === 'amount'){
+            sorted.sort((a,b) => Number(b.dataset.amount) - Number(a.dataset.amount));
+        } else if(sortType === 'eligibility'){
+            sorted.sort((a,b) => a.dataset.eligibility.localeCompare(b.dataset.eligibility));
+        } else {
+            sorted = originalOrder;
+        }
+
+        sorted.forEach((card, i) => {
+            scholarshipList.appendChild(card);
+        });
+    });
+});
+</script>
+
+</body>
+</html>

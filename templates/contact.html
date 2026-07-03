@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us</title>
+
+<style>
+*{ box-sizing:border-box; }
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+@media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+}
+
+nav{
+    background:#2c3e50;
+    padding:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:15px;
+    font-weight:bold;
+    position:relative;
+    padding-bottom:4px;
+    transition:0.3s;
+}
+
+nav a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:0;
+    height:2px;
+    background:#f1c40f;
+    transition:width .3s ease;
+}
+
+nav a:hover{
+    color:#f1c40f;
+    letter-spacing:1px;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+.wrapper{
+    width:80%;
+    max-width:950px;
+    margin:30px auto;
+}
+
+h1{
+    text-align:center;
+    color:#2c3e50;
+    opacity:0;
+    transform:translateY(15px);
+    animation:riseIn 0.6s ease forwards;
+    animation-delay:0.1s;
+}
+
+@keyframes riseIn{
+    to{ opacity:1; transform:translateY(0); }
+}
+
+.contact-grid{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+/* ===== LEFT: INFO PANEL ===== */
+.info-panel{
+    flex:1;
+    min-width:260px;
+    background:linear-gradient(160deg,#2c3e50,#1f2d3d);
+    color:white;
+    padding:30px 25px;
+    border-radius:10px;
+    opacity:0;
+    transform:translateY(20px);
+    animation:riseIn 0.6s ease forwards;
+    animation-delay:0.25s;
+}
+
+.info-panel h2{
+    margin-top:0;
+    color:#f1c40f;
+    font-size:18px;
+}
+
+.info-item{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    margin:18px 0;
+}
+
+.info-icon{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.1);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    transition:background 0.3s ease, transform 0.3s ease;
+}
+
+.info-item:hover .info-icon{
+    background:#f1c40f;
+    transform:scale(1.08);
+}
+
+.info-icon svg{
+    width:18px;
+    height:18px;
+    color:#f1c40f;
+    transition:color 0.3s ease;
+}
+
+.info-item:hover .info-icon svg{
+    color:#2c3e50;
+}
+
+.info-text p{
+    margin:0;
+    font-size:14px;
+    line-height:1.5;
+    color:#dfe3e8;
+}
+
+.info-text strong{
+    color:white;
+    display:block;
+    margin-bottom:2px;
+}
+
+.hours-box{
+    margin-top:25px;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,0.15);
+    font-size:13px;
+    color:#bcc4cc;
+}
+
+.hours-box div{
+    display:flex;
+    justify-content:space-between;
+    margin:4px 0;
+}
+
+.social-row{
+    display:flex;
+    gap:10px;
+    margin-top:22px;
+}
+
+.social-row a{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.1);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    text-decoration:none;
+    transition:background 0.3s ease, transform 0.25s ease;
+}
+
+.social-row a:hover{
+    background:#f1c40f;
+    color:#2c3e50;
+    transform:translateY(-3px);
+}
+
+.social-row svg{
+    width:16px;
+    height:16px;
+}
+
+/* ===== RIGHT: FORM PANEL ===== */
+.form-panel{
+    flex:1.3;
+    min-width:280px;
+    background:white;
+    padding:30px 25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.08);
+    opacity:0;
+    transform:translateY(20px);
+    animation:riseIn 0.6s ease forwards;
+    animation-delay:0.4s;
+}
+
+label{
+    display:block;
+    margin-top:14px;
+    font-weight:bold;
+    color:#2c3e50;
+    font-size:14px;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:14px;
+    transition:border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input:focus, textarea:focus{
+    outline:none;
+    border-color:#3498db;
+    box-shadow:0 0 0 3px rgba(52,152,219,0.15);
+}
+
+textarea{
+    resize:vertical;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    background:#3498db;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s ease;
+}
+
+button:hover{
+    background:#1f3b57;
+    transform:scale(1.02);
+}
+
+button:disabled{
+    opacity:0.7;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.success{
+    display:none;
+    background:#e3f8e9;
+    color:#1e7e42;
+    padding:15px;
+    margin-top:15px;
+    border-radius:8px;
+    text-align:center;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+}
+
+.success.show{
+    display:flex;
+    animation:popIn 0.4s ease;
+}
+
+@keyframes popIn{
+    from{ opacity:0; transform:scale(0.9); }
+    to{ opacity:1; transform:scale(1); }
+}
+
+footer{
+    background:#2c3e50;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:auto;
+}
+
+@media(max-width:768px){
+    .wrapper{
+        width:90%;
+    }
+}
+
+html{
+    scroll-behavior:smooth;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/home">Home</a>
+    <a href="/scholarships">Scholarships</a>
+    <a href="/apply">Apply</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/contact">Contact</a>
+<a href="/logout" class="logout-btn">Logout</a>
+</nav>
+
+<div class="wrapper">
+
+<h1>Contact Us</h1>
+
+<div class="contact-grid">
+
+    <div class="form-panel">
+        <form id="contactForm">
+
+            <label>Full Name *</label>
+            <input type="text" required>
+
+            <label>Email Address *</label>
+            <input type="email" required>
+
+            <label>Subject *</label>
+            <input type="text" required>
+
+            <label>Message *</label>
+            <textarea rows="5" required></textarea>
+
+            <button type="submit" id="submitBtn">Send Message</button>
+
+            <div class="success" id="successMsg">
+                ✅ Your message has been sent successfully!
+            </div>
+
+        </form>
+    </div>
+
+    <div class="info-panel">
+        <h2>Get in Touch</h2>
+
+        <div class="info-item">
+            <div class="info-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16v16H4z" opacity="0"></path>
+                    <path d="M4 6l8 7 8-7"></path>
+                    <rect x="4" y="5" width="16" height="14" rx="2"></rect>
+                </svg>
+            </div>
+            <div class="info-text">
+                <strong>Email</strong>
+                <p>support@scholarshipportal.com</p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.95.34 1.88.63 2.78a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.29 1.83.5 2.78.63A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+            </div>
+            <div class="info-text">
+                <strong>Phone</strong>
+                <p>+91 9876543210</p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+            </div>
+            <div class="info-text">
+                <strong>Address</strong>
+                <p>Scholarship Portal Office, Chennai, Tamil Nadu</p>
+            </div>
+        </div>
+
+        <div class="hours-box">
+            <div><span>Mon – Fri</span><span>9:00 AM – 6:00 PM</span></div>
+            <div><span>Saturday</span><span>10:00 AM – 2:00 PM</span></div>
+            <div><span>Sunday</span><span>Closed</span></div>
+        </div>
+
+        <div class="social-row">
+            <a href="#" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.5.3v2.3h-1.4c-1.4 0-1.8.8-1.8 1.7V12h3l-.5 2.9h-2.5v7A10 10 0 0 0 22 12z"/></svg>
+            </a>
+            <a href="#" aria-label="Twitter/X">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7 8 7.6 12h-6l-4.7-6.4L6.3 22H3l7.5-8.6L3 2h6.1l4.3 5.8L18.9 2z"/></svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 3.9 0 4.4 2.6 4.4 5.9V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4V9z"/></svg>
+            </a>
+        </div>
+    </div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Scholarship Portal | Empowering Education
+</footer>
+
+<script>
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    const btn = document.getElementById("submitBtn");
+    const successMsg = document.getElementById("successMsg");
+
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+
+    setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = "Send Message";
+        successMsg.classList.add("show");
+        contactForm.reset();
+    }, 900);
+});
+</script>
+
+</body>
+</html>

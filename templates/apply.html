@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply for Scholarship</title>
+
+<style>
+*{ box-sizing:border-box; }
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+@media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+}
+
+nav{
+    background:#2c3e50;
+    padding:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:15px;
+    font-weight:bold;
+    position:relative;
+    padding-bottom:4px;
+    transition:0.3s;
+}
+
+nav a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:0;
+    height:2px;
+    background:#f1c40f;
+    transition:width .3s ease;
+}
+
+nav a:hover{
+    color:#f1c40f;
+    letter-spacing:1px;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+.container{
+    width:60%;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#2c3e50;
+}
+
+.note{
+    text-align:center;
+    color:#e74c3c;
+    font-weight:bold;
+}
+
+/* ===== PROGRESS STEPPER ===== */
+.stepper{
+    display:flex;
+    justify-content:space-between;
+    margin:25px 0 35px;
+    position:relative;
+}
+
+.stepper::before{
+    content:'';
+    position:absolute;
+    top:14px;
+    left:0;
+    right:0;
+    height:3px;
+    background:#e3e6ea;
+    z-index:0;
+}
+
+.step{
+    position:relative;
+    z-index:1;
+    flex:1;
+    text-align:center;
+}
+
+.step-circle{
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    background:#e3e6ea;
+    color:#888;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 6px;
+    font-weight:bold;
+    font-size:13px;
+    transition:background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.step.active .step-circle{
+    background:#3498db;
+    color:white;
+    transform:scale(1.1);
+}
+
+.step.done .step-circle{
+    background:#2ecc71;
+    color:white;
+}
+
+.step-label{
+    font-size:12px;
+    color:#888;
+}
+
+.step.active .step-label{
+    color:#2c3e50;
+    font-weight:bold;
+}
+
+/* ===== FORM SECTIONS ===== */
+.form-section{
+    display:none;
+    animation:fadeIn 0.4s ease;
+}
+
+.form-section.active{
+    display:block;
+}
+
+label{
+    display:block;
+    margin-top:12px;
+    font-weight:bold;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    transition:border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    outline:none;
+    border-color:#3498db;
+    box-shadow:0 0 0 3px rgba(52,152,219,0.15);
+}
+
+/* ===== FILE UPLOAD ===== */
+.file-row{
+    margin-top:5px;
+}
+
+.file-label{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#f4f6f9;
+    border:1.5px dashed #ccc;
+    border-radius:6px;
+    padding:12px 14px;
+    cursor:pointer;
+    transition:border-color 0.25s ease, background 0.25s ease;
+}
+
+.file-label:hover{
+    border-color:#3498db;
+    background:#eef6fc;
+}
+
+.file-label input[type="file"]{
+    display:none;
+}
+
+.file-name{
+    font-size:13px;
+    color:#888;
+}
+
+.file-name.chosen{
+    color:#2ecc71;
+    font-weight:bold;
+}
+
+/* ===== CHAR COUNTER ===== */
+.char-count{
+    text-align:right;
+    font-size:12px;
+    color:#aaa;
+    margin-top:4px;
+}
+
+/* ===== BUTTONS ===== */
+.btn-row{
+    display:flex;
+    gap:10px;
+    margin-top:25px;
+}
+
+button{
+    flex:1;
+    padding:12px;
+    background:#3498db;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s ease;
+}
+
+button:hover{
+    background:#1f3b57;
+    transform:scale(1.02);
+}
+
+button.secondary{
+    background:white;
+    color:#2c3e50;
+    border:1.5px solid #ccc;
+}
+
+button.secondary:hover{
+    background:#f4f6f9;
+    transform:scale(1.02);
+}
+
+button:disabled{
+    opacity:0.7;
+    cursor:not-allowed;
+    transform:none !important;
+}
+
+footer{
+    background:#2c3e50;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:auto;
+}
+
+@media(max-width:768px){
+    .container{
+        width:90%;
+    }
+    .step-label{
+        display:none;
+    }
+}
+
+@keyframes fadeIn{
+    from{ opacity:0; transform:translateY(15px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+body{
+    animation:fadeIn 0.6s ease-in-out;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+</style>
+</head>
+
+<body>
+<nav>
+    <a href="/home">Home</a>
+    <a href="/scholarships">Scholarships</a>
+    <a href="/apply">Apply</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/contact">Contact</a>
+<a href="/logout" class="logout-btn">Logout</a>
+</nav>
+
+<div class="container">
+
+<h1>Scholarship Application Form</h1>
+
+<p class="note">* Indicates mandatory fields</p>
+
+<div class="stepper">
+    <div class="step active" data-step="1">
+        <div class="step-circle">1</div>
+        <div class="step-label">Personal Info</div>
+    </div>
+    <div class="step" data-step="2">
+        <div class="step-circle">2</div>
+        <div class="step-label">Academic Info</div>
+    </div>
+    <div class="step" data-step="3">
+        <div class="step-circle">3</div>
+        <div class="step-label">Documents & Essay</div>
+    </div>
+</div>
+
+<form action="/apply" method="POST" enctype="multipart/form-data" id="applyForm">
+    <!-- STEP 1 -->
+    <div class="form-section active" data-section="1">
+        <label>Full Name *</label>
+        <input type="text" name="fullname" required>
+        <label>Register Number *</label>
+        <input type="text" name="regno" required>
+        <label>Email Address *</label>
+        <input type="email" name="email" required>
+
+        <label>Phone Number *</label>
+        <input type="tel" name="phone" required>
+        <div class="btn-row">
+            <button type="button" class="next-btn">Next</button>
+        </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="form-section" data-section="2">
+        <label>College Name *</label>
+        <input type="text" name="college" required>
+
+        <label>Department *</label>
+        <input type="text" name="department" required>
+        <label>Year of Study *</label>
+       <select name="year" required>
+            <option value="">Select Year</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+        </select>
+
+        <label>CGPA *</label>
+       <input type="number" name="cgpa" step="0.01" min="0" max="10" required>
+        <label>Family Income (Per Year) *</label>
+        <input type="number" name="income" required>
+        <label>Scholarship Type *</label>
+       <select name="scholarship" required>
+            <option value="">Select Scholarship</option>
+            <option>Merit Scholarship</option>
+            <option>Women in STEM Scholarship</option>
+            <option>Financial Aid Scholarship</option>
+            <option>Sports Scholarship</option>
+        </select>
+
+        <div class="btn-row">
+            <button type="button" class="back-btn secondary">Back</button>
+            <button type="button" class="next-btn">Next</button>
+        </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="form-section" data-section="3">
+        <label>Upload Marksheet *</label>
+        <label class="file-label">
+            <span class="file-name" data-default="No file chosen">No file chosen</span>
+            <span style="color:#3498db;font-weight:bold;font-size:13px;">Choose File</span>
+              <input type="file" name="marksheet" required>
+      </label>
+
+        <label>Upload Income Certificate *</label>
+        <label class="file-label">
+            <span class="file-name" data-default="No file chosen">No file chosen</span>
+            <span style="color:#3498db;font-weight:bold;font-size:13px;">Choose File</span>
+            <input type="file" name="income_certificate" required>
+        </label>
+
+        <label>Why do you deserve this scholarship?</label>
+        <textarea name="essay" rows="4" maxlength="500" placeholder="Write a short description..." id="essay"></textarea>
+        <div class="char-count"><span id="charCount">0</span>/500</div>
+
+        <div class="btn-row">
+            <button type="button" class="back-btn secondary">Back</button>
+            <button type="submit" id="submitBtn">Submit Application</button>
+        </div>
+    </div>
+
+</form>
+
+</div>
+
+<footer>
+© 2026 Scholarship Portal | Empowering Education
+</footer>
+
+<script>
+/* ===== STEP NAVIGATION ===== */
+const sections = document.querySelectorAll('.form-section');
+const steps = document.querySelectorAll('.step');
+let currentStep = 1;
+
+function goToStep(stepNum){
+    sections.forEach(s => s.classList.toggle('active', Number(s.dataset.section) === stepNum));
+    steps.forEach(s => {
+        const n = Number(s.dataset.step);
+        s.classList.toggle('active', n === stepNum);
+        s.classList.toggle('done', n < stepNum);
+    });
+    currentStep = stepNum;
+    document.querySelector('.container').scrollIntoView({behavior:'smooth'});
+}
+
+document.querySelectorAll('.next-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const activeSection = document.querySelector('.form-section.active');
+        const requiredFields = activeSection.querySelectorAll('[required]');
+        for(const field of requiredFields){
+            if(!field.checkValidity()){
+                field.reportValidity();
+                return;
+            }
+        }
+        goToStep(currentStep + 1);
+    });
+});
+
+document.querySelectorAll('.back-btn').forEach(btn => {
+    btn.addEventListener('click', () => goToStep(currentStep - 1));
+});
+
+/* ===== FILE NAME DISPLAY ===== */
+document.querySelectorAll('input[type="file"]').forEach(input => {
+    input.addEventListener('change', () => {
+        const nameSpan = input.previousElementSibling.previousElementSibling;
+        if(input.files.length > 0){
+            nameSpan.textContent = input.files[0].name;
+            nameSpan.classList.add('chosen');
+        } else {
+            nameSpan.textContent = nameSpan.dataset.default;
+            nameSpan.classList.remove('chosen');
+        }
+    });
+});
+
+/* ===== CHARACTER COUNTER ===== */
+const essay = document.getElementById('essay');
+const charCount = document.getElementById('charCount');
+essay.addEventListener('input', () => {
+    charCount.textContent = essay.value.length;
+});
+
+/* ===== SUBMIT HANDLING =====
+   Redirects to your existing success.html page after the real
+   POST completes. Replace the fetch logic with your Flask form
+   submission once the backend route is ready. */
+
+document.getElementById('applyForm').addEventListener('submit', function(){
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+});
+</script>
+
+</body>
+</html>

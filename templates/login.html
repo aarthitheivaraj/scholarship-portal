@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scholarship Portal - Login</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+    position:relative;
+    background:linear-gradient(-45deg,#1f2d3d,#2c3e50,#3498db,#1f2d3d);
+    background-size:400% 400%;
+    animation:gradientShift 12s ease infinite;
+}
+
+@keyframes gradientShift{
+    0%{ background-position:0% 50%; }
+    50%{ background-position:100% 50%; }
+    100%{ background-position:0% 50%; }
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.08);
+    animation:float 8s infinite ease-in-out;
+}
+
+.circle:nth-child(1){ width:120px; height:120px; top:10%; left:12%; }
+.circle:nth-child(2){ width:180px; height:180px; bottom:12%; right:10%; animation-delay:2s; }
+.circle:nth-child(3){ width:90px; height:90px; top:70%; left:18%; animation-delay:1s; }
+
+@keyframes float{
+    0%{ transform:translateY(0px); }
+    50%{ transform:translateY(-25px); }
+    100%{ transform:translateY(0px); }
+}
+
+.login-box{
+    background:rgba(255,255,255,0.97);
+    width:420px;
+    padding:40px 35px;
+    border-radius:16px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    position:relative;
+    z-index:2;
+    animation:fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+    from{ opacity:0; transform:translateY(20px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+h2{
+    text-align:center;
+    color:#2c3e50;
+    margin-bottom:10px;
+    font-size:28px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+.error-message{
+    background:#ffe6e6;
+    color:#c0392b;
+    padding:10px;
+    border-radius:8px;
+    text-align:center;
+    font-size:14px;
+    margin-bottom:15px;
+    border:1px solid #f5b7b1;
+}
+
+.input-group{
+    margin-bottom:18px;
+    position:relative;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    color:#2c3e50;
+    font-weight:bold;
+    font-size:14px;
+}
+
+input{
+    width:100%;
+    padding:13px 14px;
+    font-size:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus{
+    border-color:#3498db;
+    box-shadow:0 0 8px rgba(52,152,219,0.2);
+}
+
+.password-wrapper{
+    position:relative;
+}
+
+.password-wrapper input{
+    padding-right:45px;
+}
+
+/* FIX 1: toggle button styling */
+.toggle-password{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-size:18px;
+    color:#555;
+    transition:transform 0.2s ease;
+    line-height:1;
+    padding:0;
+}
+
+.toggle-password:hover{
+    transform:translateY(-50%) scale(1.15);
+}
+
+/* FIX 2: login button loading state */
+.login-btn{
+    width:100%;
+    padding:13px;
+    background:#2c3e50;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:5px;
+    position:relative;
+    overflow:hidden;
+}
+
+.login-btn::before{
+    content:'';
+    position:absolute;
+    top:0; left:-75%;
+    width:50%; height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,0.2),transparent);
+    transform:skewX(-20deg);
+    transition:left 0.6s ease;
+}
+
+.login-btn:hover:not(:disabled){
+    background:#1a252f;
+    transform:translateY(-2px);
+}
+
+.login-btn:hover::before{
+    left:125%;
+}
+
+.login-btn:disabled{
+    opacity:0.75;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.links{
+    margin-top:18px;
+    text-align:center;
+    font-size:14px;
+}
+
+.links p{ margin:8px 0; }
+
+.links a{
+    text-decoration:none;
+    color:#3498db;
+    font-weight:bold;
+}
+
+.links a:hover{ color:#1f618d; }
+
+@media(max-width:480px){
+    .login-box{ width:90%; padding:30px 22px; }
+    h2{ font-size:24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+<div class="login-box">
+    <h2>🎓 Scholarship Portal</h2>
+    <p class="subtitle">Login to continue your scholarship application</p>
+
+    {% if error %}
+        <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <form action="/" method="POST" id="loginForm">
+        <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <div class="password-wrapper">
+                <input type="password" name="password" id="password" placeholder="Enter your password" required>
+                <!-- FIX 1: icon changes between 👁 and 🙈 based on state -->
+                <button type="button" class="toggle-password" id="toggleBtn" onclick="togglePassword()">👁</button>
+            </div>
+        </div>
+
+        <!-- FIX 2: button shows "Logging in..." and disables on submit -->
+        <button type="submit" class="login-btn" id="loginBtn">Login</button>
+    </form>
+
+    <div class="links">
+        <p><a href="/forgot_password">Forgot Password?</a></p>
+        <p>New User? <a href="/register">Register</a></p>
+    </div>
+</div>
+
+<script>
+/* FIX 1 — Toggle password visibility and switch icon */
+function togglePassword(){
+    const input = document.getElementById("password");
+    const btn   = document.getElementById("toggleBtn");
+    if(input.type === "password"){
+        input.type = "text";
+        btn.textContent = "🙈";  /* changes to hide icon */
+    } else {
+        input.type = "password";
+        btn.textContent = "👁";  /* changes back to show icon */
+    }
+}
+
+/* FIX 2 — Disable button and show loading text on submit */
+document.getElementById("loginForm").addEventListener("submit", function(){
+    const btn = document.getElementById("loginBtn");
+    btn.disabled = true;
+    btn.textContent = "Logging in...";
+});
+</script>
+
+</body>
+</html>

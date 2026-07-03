@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scholarship Portal - Home</title>
+
+<style>
+*{ box-sizing:border-box; margin:0; padding:0; }
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+@media(prefers-reduced-motion:reduce){
+    *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+}
+
+/* ===== NAV ===== */
+nav{
+    background:#2c3e50;
+    padding:15px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.nav-logo{
+    color:#f1c40f;
+    font-size:18px;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin:0 12px;
+    font-weight:bold;
+    font-size:14px;
+    position:relative;
+    padding-bottom:4px;
+    transition:color .3s ease;
+}
+
+.nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:0;
+    width:0; height:2px;
+    background:#f1c40f;
+    transition:width .3s ease;
+}
+
+.nav-links a:hover{ color:#f1c40f; }
+.nav-links a:hover::after{ width:100%; }
+
+/* ===== HERO ===== */
+.hero{
+    background:linear-gradient(135deg,#1f2d3d 0%,#2c3e50 50%,#3498db 100%);
+    padding:70px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:40px;
+    flex-wrap:wrap;
+    overflow:hidden;
+    position:relative;
+}
+
+.hero-text{
+    flex:1;
+    min-width:280px;
+    color:white;
+}
+
+.hero-eyebrow{
+    display:inline-block;
+    background:rgba(241,196,15,0.2);
+    color:#f1c40f;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:1px;
+    padding:5px 14px;
+    border-radius:20px;
+    margin-bottom:18px;
+    opacity:0;
+    animation:riseIn .6s ease forwards;
+    animation-delay:.1s;
+}
+
+.hero-text h1{
+    font-size:42px;
+    line-height:1.2;
+    margin-bottom:16px;
+    opacity:0;
+    animation:riseIn .7s ease forwards;
+    animation-delay:.25s;
+}
+
+.hero-text h1 span{ color:#f1c40f; }
+
+.hero-text p{
+    font-size:16px;
+    color:rgba(255,255,255,0.8);
+    margin-bottom:28px;
+    line-height:1.6;
+    opacity:0;
+    animation:riseIn .7s ease forwards;
+    animation-delay:.45s;
+}
+
+.hero-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    opacity:0;
+    animation:riseIn .7s ease forwards;
+    animation-delay:.65s;
+}
+
+.btn-primary{
+    background:#f1c40f;
+    color:#2c3e50;
+    padding:13px 26px;
+    border-radius:6px;
+    font-weight:bold;
+    text-decoration:none;
+    font-size:15px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.btn-primary::before{
+    content:'';
+    position:absolute;
+    top:0; left:-75%;
+    width:50%; height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,0.4),transparent);
+    transform:skewX(-20deg);
+    transition:left .6s ease;
+}
+
+.btn-primary:hover{ transform:translateY(-2px); box-shadow:0 8px 18px rgba(0,0,0,0.25); }
+.btn-primary:hover::before{ left:125%; }
+
+.btn-outline{
+    background:transparent;
+    color:white;
+    padding:13px 26px;
+    border-radius:6px;
+    font-weight:bold;
+    text-decoration:none;
+    font-size:15px;
+    border:2px solid rgba(255,255,255,0.5);
+    transition:border-color .3s ease, color .3s ease, transform .25s ease;
+}
+
+.btn-outline:hover{
+    border-color:white;
+    color:white;
+    transform:translateY(-2px);
+}
+
+/* Hero illustration */
+.hero-illustration{
+    flex:0 0 300px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    animation:riseIn .8s ease forwards;
+    animation-delay:.8s;
+}
+
+.hero-illustration svg{
+    width:280px;
+    height:auto;
+    filter:drop-shadow(0 15px 30px rgba(0,0,0,0.3));
+}
+
+/* ===== SEARCH SECTION ===== */
+.search-section{
+    background:white;
+    padding:35px 20px;
+    text-align:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.06);
+}
+
+.search-section h2{
+    color:#2c3e50;
+    margin-bottom:20px;
+    font-size:22px;
+}
+
+.search-wrap{
+    max-width:520px;
+    margin:0 auto;
+    position:relative;
+}
+
+.search-box{
+    display:flex;
+    align-items:center;
+    background:#f4f6f9;
+    border:2px solid #e3e6ea;
+    border-radius:30px;
+    padding:6px 8px 6px 18px;
+    transition:border-color .3s ease, box-shadow .3s ease;
+}
+
+.search-box:focus-within{
+    border-color:#f1c40f;
+    box-shadow:0 0 0 4px rgba(241,196,15,0.2);
+    background:white;
+}
+
+.search-box input{
+    border:none;
+    outline:none;
+    flex:1;
+    padding:10px 8px;
+    font-size:15px;
+    color:#2c3e50;
+    background:transparent;
+}
+
+.search-icon{
+    width:20px; height:20px;
+    color:#3498db;
+    flex-shrink:0;
+    transition:transform .3s ease, color .3s ease;
+}
+
+.search-box:focus-within .search-icon{
+    transform:scale(1.15) rotate(-8deg);
+    color:#f1c40f;
+}
+
+.search-btn{
+    background:#2c3e50;
+    border:none;
+    color:white;
+    padding:10px 20px;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    flex-shrink:0;
+    transition:background .3s ease, transform .2s ease;
+}
+
+.search-btn:hover{
+    background:#f1c40f;
+    color:#2c3e50;
+    transform:scale(1.04);
+}
+
+.no-results{
+    text-align:center;
+    color:#8a96a3;
+    font-size:14px;
+    display:none;
+    margin-top:10px;
+}
+
+/* ===== SECTIONS ===== */
+.section{
+    padding:50px 30px;
+}
+
+.section-title{
+    text-align:center;
+    color:#2c3e50;
+    font-size:28px;
+    margin-bottom:8px;
+}
+
+.section-sub{
+    text-align:center;
+    color:#8a96a3;
+    margin-bottom:36px;
+    font-size:15px;
+}
+
+/* ===== SCHOLARSHIP CARDS ===== */
+.card-container{
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.card{
+    background:white;
+    width:255px;
+    padding:22px;
+    border-radius:12px;
+    box-shadow:0 2px 14px rgba(0,0,0,0.08);
+    transition:transform .3s ease, box-shadow .3s ease, opacity .6s ease;
+    opacity:0;
+    transform:translateY(30px);
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    top:0; left:0; right:0;
+    height:4px;
+    background:linear-gradient(90deg,#3498db,#f1c40f);
+    border-radius:12px 12px 0 0;
+}
+
+.card.in-view{ opacity:1; transform:translateY(0); }
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 12px 28px rgba(0,0,0,0.15);
+}
+
+.card-icon{
+    width:44px; height:44px;
+    border-radius:50%;
+    background:#eaf3fb;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:14px;
+    transition:transform .4s ease, background .3s ease;
+}
+
+.card-icon svg{ width:22px; height:22px; color:#3498db; transition:color .3s ease; }
+.card:hover .card-icon{ transform:rotate(-10deg) scale(1.12); background:#fdf3d0; }
+.card:hover .card-icon svg{ color:#f1c40f; }
+
+.card h3{ color:#2c3e50; margin-bottom:8px; font-size:16px; }
+
+.card-amount{
+    font-size:22px;
+    font-weight:bold;
+    color:#3498db;
+    margin-bottom:6px;
+}
+
+.card-deadline{
+    font-size:12px;
+    color:#e74c3c;
+    font-weight:bold;
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:4px;
+}
+
+.card p{ color:#666; font-size:13px; margin-bottom:14px; }
+
+.apply-btn{
+    display:block;
+    text-align:center;
+    background:#2c3e50;
+    color:white;
+    padding:9px;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:13px;
+    transition:background .3s ease, transform .2s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.apply-btn::before{
+    content:'';
+    position:absolute;
+    top:0; left:-75%;
+    width:50%; height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,0.3),transparent);
+    transform:skewX(-20deg);
+    transition:left .6s ease;
+}
+
+.apply-btn:hover{ background:#f1c40f; color:#2c3e50; transform:translateY(-1px); }
+.apply-btn:hover::before{ left:125%; }
+
+@keyframes matchPulse{
+    0%{ box-shadow:0 0 0 0 rgba(241,196,15,0.6); }
+    70%{ box-shadow:0 0 0 10px rgba(241,196,15,0); }
+    100%{ box-shadow:0 0 0 0 rgba(241,196,15,0); }
+}
+
+.card.matched{ animation:matchPulse .9s ease; }
+
+/* ===== WHY CHOOSE US ===== */
+.why-section{
+    background:#2c3e50;
+    padding:60px 30px;
+}
+
+.why-section .section-title{ color:white; }
+.why-section .section-sub{ color:rgba(255,255,255,0.6); }
+
+.why-grid{
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+    justify-content:center;
+    max-width:900px;
+    margin:0 auto;
+}
+
+.why-card{
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:12px;
+    padding:28px 22px;
+    width:195px;
+    text-align:center;
+    transition:background .3s ease, transform .3s ease;
+    opacity:0;
+    transform:translateY(25px);
+}
+
+.why-card.in-view{ opacity:1; transform:translateY(0); }
+.why-card:hover{ background:rgba(255,255,255,0.13); transform:translateY(-6px); }
+
+.why-icon{
+    width:56px; height:56px;
+    border-radius:50%;
+    background:#f1c40f;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 16px;
+    font-size:24px;
+    transition:transform .3s ease;
+}
+
+.why-card:hover .why-icon{ transform:scale(1.1) rotate(-5deg); }
+
+.why-card h3{ color:white; font-size:15px; margin-bottom:8px; }
+.why-card p{ color:rgba(255,255,255,0.6); font-size:13px; line-height:1.5; }
+
+/* ===== STATS ===== */
+.stats-section{
+    background:linear-gradient(135deg,#3498db,#2c80c4);
+    padding:55px 30px;
+}
+
+.stats-grid{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+    max-width:800px;
+    margin:0 auto;
+}
+
+.stat-item{
+    text-align:center;
+    flex:1;
+    min-width:160px;
+    opacity:0;
+    transform:translateY(20px);
+}
+
+.stat-item.in-view{ opacity:1; transform:translateY(0); transition:opacity .6s ease, transform .6s ease; }
+
+.stat-number{
+    font-size:42px;
+    font-weight:bold;
+    color:white;
+    line-height:1;
+    margin-bottom:6px;
+}
+
+.stat-number span{
+    color:#f1c40f;
+}
+
+.stat-label{
+    font-size:14px;
+    color:rgba(255,255,255,0.8);
+    font-weight:bold;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#1f2d3d;
+    color:white;
+    margin-top:auto;
+}
+
+.footer-grid{
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    padding:45px 50px 30px;
+    max-width:1000px;
+    margin:0 auto;
+}
+
+.footer-col h4{
+    color:#f1c40f;
+    margin-bottom:14px;
+    font-size:15px;
+}
+
+.footer-col p, .footer-col a{
+    color:rgba(255,255,255,0.65);
+    font-size:13px;
+    line-height:2;
+    text-decoration:none;
+    display:block;
+    transition:color .25s ease;
+}
+
+.footer-col a:hover{ color:#f1c40f; }
+
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.1);
+    text-align:center;
+    padding:15px;
+    color:rgba(255,255,255,0.45);
+    font-size:13px;
+}
+
+@keyframes riseIn{
+    to{ opacity:1; transform:translateY(0); }
+}
+
+html{ scroll-behavior:smooth; }
+
+@media(max-width:680px){
+    .hero{ padding:50px 20px; text-align:center; justify-content:center; }
+    .hero-illustration{ display:none; }
+    .hero-actions{ justify-content:center; }
+    .section{ padding:40px 16px; }
+    .footer-grid{ padding:30px 20px; }
+    nav{ flex-direction:column; gap:10px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <a href="/home" class="nav-logo">🎓 ScholarPortal</a>
+    <div class="nav-links">
+        <a href="/scholarships">Scholarships</a>
+        <a href="/apply">Apply</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/contact">Contact</a>
+<a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-text">
+        <div class="hero-eyebrow">🏆 India's Trusted Scholarship Platform</div>
+        <h1>Find Your <span>Dream</span><br>Scholarship</h1>
+        <p>Thousands of scholarships for deserving students across India.<br>
+        Apply in minutes — track everything in one place.</p>
+        <div class="hero-actions">
+            <a href="/apply" class="btn-primary">Apply Now →</a>
+            <a href="/scholarships" class="btn-outline">Browse Scholarships</a>
+        </div>
+    </div>
+
+    <div class="hero-illustration">
+        <svg viewBox="0 0 300 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Graduation cap -->
+            <ellipse cx="150" cy="105" rx="90" ry="18" fill="#f1c40f" opacity="0.9"/>
+            <polygon points="150,60 60,105 150,130 240,105" fill="#f1c40f"/>
+            <rect x="224" y="100" width="6" height="55" rx="3" fill="#f1c40f"/>
+            <circle cx="227" cy="158" r="8" fill="#e74c3c"/>
+            <!-- Board/scroll -->
+            <rect x="60" y="145" width="180" height="110" rx="12" fill="white" opacity="0.15"/>
+            <rect x="60" y="145" width="180" height="110" rx="12" stroke="white" stroke-width="2" stroke-opacity="0.3"/>
+            <!-- Lines on board -->
+            <rect x="80" y="168" width="100" height="6" rx="3" fill="white" opacity="0.5"/>
+            <rect x="80" y="184" width="140" height="5" rx="2.5" fill="white" opacity="0.3"/>
+            <rect x="80" y="198" width="120" height="5" rx="2.5" fill="white" opacity="0.3"/>
+            <rect x="80" y="212" width="80" height="5" rx="2.5" fill="white" opacity="0.3"/>
+            <!-- Star accents -->
+            <circle cx="245" cy="70" r="5" fill="#f1c40f" opacity="0.7"/>
+            <circle cx="55"  cy="85" r="4" fill="#f1c40f" opacity="0.5"/>
+            <circle cx="270" cy="170" r="3" fill="white" opacity="0.6"/>
+            <circle cx="40"  cy="190" r="3" fill="white" opacity="0.4"/>
+        </svg>
+    </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-section">
+    <h2>🔍 Search Scholarships</h2>
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search by name, amount or eligibility...">
+            <button class="search-btn" id="searchBtn" type="button">Search</button>
+        </div>
+        <p class="no-results" id="noResults" style="display:none;"></p>
+    </div>
+</div>
+
+<!-- FEATURED SCHOLARSHIPS -->
+<div class="section" style="background:#f4f6f9;">
+    <h2 class="section-title">Featured Scholarships</h2>
+    <p class="section-sub">Handpicked opportunities for students like you</p>
+
+    <div class="card-container">
+
+        <div class="card" data-name="merit scholarship">
+            <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 15l-8-4 8-4 8 4-8 4z"></path>
+                    <path d="M4 11v5c0 1.5 3.5 3 8 3s8-1.5 8-3v-5"></path>
+                </svg>
+            </div>
+            <h3>Merit Scholarship</h3>
+            <div class="card-amount">₹50,000</div>
+            <div class="card-deadline">📅 Last Date: 31 July 2026</div>
+            <p>For high academic performers with CGPA above 8.0.</p>
+            <a href="/apply?scholarship=Merit+Scholarship" class="apply-btn">Apply Now</a>
+        </div>
+
+        <div class="card" data-name="women in stem scholarship">
+            <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M12 12v8"></path>
+                    <path d="M9 17h6"></path>
+                </svg>
+            </div>
+            <h3>Women in STEM</h3>
+            <div class="card-amount">₹75,000</div>
+            <div class="card-deadline">📅 Last Date: 15 Aug 2026</div>
+            <p>Supporting women pursuing science and technology careers.</p>
+            <a href="/apply?scholarship=Women+in+STEM+Scholarship" class="apply-btn">Apply Now</a>
+        </div>
+
+        <div class="card" data-name="financial aid scholarship">
+            <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M9 9h1.5a1.5 1.5 0 010 3H9m0 0h1.5a1.5 1.5 0 010 3H9m0-6v6m0-6V8m0 9v1"></path>
+                </svg>
+            </div>
+            <h3>Financial Aid</h3>
+            <div class="card-amount">₹40,000</div>
+            <div class="card-deadline">📅 Last Date: 20 Aug 2026</div>
+            <p>For economically weaker students with income below ₹3L/year.</p>
+            <a href="/apply?scholarship=Financial+Aid+Scholarship" class="apply-btn">Apply Now</a>
+        </div>
+
+        <div class="card" data-name="sports scholarship">
+            <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                </svg>
+            </div>
+            <h3>Sports Scholarship</h3>
+            <div class="card-amount">₹60,000</div>
+            <div class="card-deadline">📅 Last Date: 10 Sep 2026</div>
+            <p>For state and national level sports achievers.</p>
+            <a href="/apply?scholarship=Sports+Scholarship" class="apply-btn">Apply Now</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<div class="why-section">
+    <h2 class="section-title">Why Choose Us</h2>
+    <p class="section-sub">Everything you need, in one place</p>
+
+    <div class="why-grid">
+        <div class="why-card">
+            <div class="why-icon">⚡</div>
+            <h3>Fast Application</h3>
+            <p>Apply to any scholarship in under 5 minutes with our streamlined form.</p>
+        </div>
+        <div class="why-card">
+            <div class="why-icon">✅</div>
+            <h3>Verified Scholarships</h3>
+            <p>Every scholarship is reviewed and verified before being listed.</p>
+        </div>
+        <div class="why-card">
+            <div class="why-icon">📊</div>
+            <h3>Easy Tracking</h3>
+            <p>Track your application status live from your personal dashboard.</p>
+        </div>
+        <div class="why-card">
+            <div class="why-icon">🔒</div>
+            <h3>Secure Portal</h3>
+            <p>Your data and documents are protected with industry-grade security.</p>
+        </div>
+    </div>
+</div>
+
+<!-- STATISTICS -->
+<div class="stats-section">
+    <div class="stats-grid">
+        <div class="stat-item">
+            <div class="stat-number"><span id="stat1">0</span>+</div>
+            <div class="stat-label">Scholarships Listed</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number"><span id="stat2">0</span>+</div>
+            <div class="stat-label">Students Supported</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number"><span id="stat3">0</span>+</div>
+            <div class="stat-label">Partner Colleges</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">₹<span id="stat4">0</span>Cr+</div>
+            <div class="stat-label">Disbursed to Students</div>
+        </div>
+    </div>
+    <p style="text-align:center;color:rgba(255,255,255,0.45);font-size:12px;margin-top:24px;">
+        * Numbers are approximate and updated periodically
+    </p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>🎓 ScholarPortal</h4>
+            <p>Empowering students across India to find and apply for scholarships easily and securely.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="/home">Home</a>
+            <a href="/scholarships">Browse Scholarships</a>
+            <a href="/apply">Apply Now</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+        <div class="footer-col">
+            <h4>Contact Us</h4>
+            <p>📧 support@scholarshipportal.com</p>
+            <p>📞 +91 9876543210</p>
+            <p>📍 Chennai, Tamil Nadu</p>
+        </div>
+        <div class="footer-col">
+            <h4>About</h4>
+            <p>ScholarPortal is a free platform built to help Indian students discover scholarships, submit applications, and track their progress — all in one place.</p>
+            <a href="/privacy" style="margin-top:10px;">Privacy Policy</a>
+            <a href="/terms">Terms of Use</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 Scholarship Portal | Empowering Education | All Rights Reserved
+    </div>
+</footer>
+
+<script>
+/* ===== SCROLL REVEAL ===== */
+const revealEls = document.querySelectorAll('.card, .why-card, .stat-item');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+        if(entry.isIntersecting){
+            setTimeout(() => entry.target.classList.add('in-view'), i * 100);
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.15 });
+revealEls.forEach(el => observer.observe(el));
+
+/* ===== SEARCH — redirects to scholarships page with query ===== */
+const searchInput = document.getElementById('searchInput');
+const searchBtn   = document.getElementById('searchBtn');
+
+function runSearch(){
+    const term = searchInput.value.trim();
+    if(term){
+        window.location.href = '/scholarships?q=' + encodeURIComponent(term);
+    } else {
+        window.location.href = '/scholarships';
+    }
+}
+
+searchInput.addEventListener('keydown', e => { if(e.key === 'Enter') runSearch(); });
+searchBtn.addEventListener('click', runSearch);
+
+/* ===== ANIMATED COUNTERS ===== */
+const counters = [
+    { id:'stat1', target:1000, duration:1800 },
+    { id:'stat2', target:5000, duration:2000 },
+    { id:'stat3', target:200,  duration:1600 },
+    { id:'stat4', target:12,   duration:1400 },
+];
+
+function animateCounter(el, target, duration){
+    let start = null;
+    function step(timestamp){
+        if(!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        el.textContent = Math.floor(progress * target);
+        if(progress < 1) requestAnimationFrame(step);
+        else el.textContent = target;
+    }
+    requestAnimationFrame(step);
+}
+
+const statsSection = document.querySelector('.stats-section');
+const statsObserver = new IntersectionObserver((entries) => {
+    if(entries[0].isIntersecting){
+        counters.forEach(c => {
+            animateCounter(document.getElementById(c.id), c.target, c.duration);
+        });
+        statsObserver.disconnect();
+    }
+}, { threshold: 0.4 });
+statsObserver.observe(statsSection);
+</script>
+
+</body>
+</html>
