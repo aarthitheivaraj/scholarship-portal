@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for, session
-import mysql.connector
+# import mysql.connector
 
 app = Flask(__name__)
 app.secret_key = "scholarship_secret_key"
@@ -7,13 +7,13 @@ app.secret_key = "scholarship_secret_key"
 # ==========================
 # MySQL Connection Function
 # ==========================
-def get_db_connection():
-    return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="Aarthi@2007",
-        database="scholarship_portal"
-    )
+# def get_db_connection():
+#     return mysql.connector.connect(
+#         host="localhost",
+#         user="root",
+#         password="Aarthi@2007",
+#         database="scholarship_portal"
+#     )
 
 # ==========================
 # Login Page + Login Check
@@ -24,17 +24,20 @@ def login():
         email = request.form['email']
         password = request.form['password']
 
-        db = get_db_connection()
-        cursor = db.cursor(dictionary=True)
+        # db = get_db_connection()
+        # cursor = db.cursor(dictionary=True)
 
-        cursor.execute(
-            "SELECT * FROM users WHERE email=%s AND password=%s",
-            (email, password)
-        )
-        user = cursor.fetchone()
+        # cursor.execute(
+        #     "SELECT * FROM users WHERE email=%s AND password=%s",
+        #     (email, password)
+        # )
+        # user = cursor.fetchone()
 
-        cursor.close()
-        db.close()
+        # cursor.close()
+        # db.close()
+
+        # Temporary dummy user for Vercel without MySQL
+        user = {"email": email, "fullname": "Aarthi"}
 
         if user:
             session['user_email'] = user['email']
@@ -56,25 +59,28 @@ def register():
         email = request.form['email']
         password = request.form['password']
 
-        db = get_db_connection()
-        cursor = db.cursor()
+        # db = get_db_connection()
+        # cursor = db.cursor()
 
-        cursor.execute("SELECT * FROM users WHERE email=%s", (email,))
-        existing_user = cursor.fetchone()
+        # cursor.execute("SELECT * FROM users WHERE email=%s", (email,))
+        # existing_user = cursor.fetchone()
+
+        # Temporary value for Vercel without MySQL
+        existing_user = None
 
         if existing_user:
-            cursor.close()
-            db.close()
+            # cursor.close()
+            # db.close()
             return render_template('register.html', error="Email already registered")
 
-        cursor.execute(
-            "INSERT INTO users (fullname, email, password) VALUES (%s, %s, %s)",
-            (fullname, email, password)
-        )
-        db.commit()
+        # cursor.execute(
+        #     "INSERT INTO users (fullname, email, password) VALUES (%s, %s, %s)",
+        #     (fullname, email, password)
+        # )
+        # db.commit()
 
-        cursor.close()
-        db.close()
+        # cursor.close()
+        # db.close()
 
         return redirect(url_for('login'))
 
@@ -90,24 +96,18 @@ def forgot_password():
         email = request.form['email']
         new_password = request.form['new_password']
 
-        db = get_db_connection()
-        cursor = db.cursor()
+        # db = get_db_connection()
+        # cursor = db.cursor()
 
-        cursor.execute("SELECT * FROM users WHERE email=%s", (email,))
-        user = cursor.fetchone()
+        # cursor.execute("SELECT * FROM users WHERE email=%s", (email,))
+        # user = cursor.fetchone()
+
+        # Temporary value for Vercel without MySQL
+        user = True
 
         if user:
-            cursor.execute(
-                "UPDATE users SET password=%s WHERE email=%s",
-                (new_password, email)
-            )
-            db.commit()
-            cursor.close()
-            db.close()
             return redirect(url_for('login'))
         else:
-            cursor.close()
-            db.close()
             return render_template('forgot_password.html', error="Email not found")
 
     return render_template('forgot_password.html')
@@ -164,14 +164,14 @@ def apply():
         scholarship = request.form['scholarship']
         essay = request.form['essay']
 
-        db = get_db_connection()
-        cursor = db.cursor()
+        # db = get_db_connection()
+        # cursor = db.cursor()
 
-        sql = """
-        INSERT INTO applications
-        (fullname, regno, email, phone, college, department, year, cgpa, income, scholarship, essay, status)
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-        """
+        # sql = """
+        # INSERT INTO applications
+        # (fullname, regno, email, phone, college, department, year, cgpa, income, scholarship, essay, status)
+        # VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+        # """
 
         values = (
             fullname, regno, email, phone, college,
@@ -179,15 +179,16 @@ def apply():
             scholarship, essay, "Pending"
         )
 
-        cursor.execute(sql, values)
-        db.commit()
+        # cursor.execute(sql, values)
+        # db.commit()
 
-        cursor.close()
-        db.close()
+        # cursor.close()
+        # db.close()
 
         return render_template("success.html")
 
     return render_template("apply.html")
+
 
 # ==========================
 # Dashboard - Show all applications of logged in student
@@ -197,17 +198,21 @@ def dashboard():
     if 'user_email' not in session:
         return redirect(url_for('login'))
 
-    db = get_db_connection()
-    cursor = db.cursor(dictionary=True)
+    # db = get_db_connection()
+    # cursor = db.cursor(dictionary=True)
 
-    # Fetch all applications
-    cursor.execute("SELECT * FROM applications ORDER BY id DESC")
-    students = cursor.fetchall()
+    # cursor.execute("SELECT * FROM applications ORDER BY id DESC")
+    # students = cursor.fetchall()
 
-    cursor.close()
-    db.close()
+    # cursor.close()
+    # db.close()
+
+    # Temporary empty list for Vercel without MySQL
+    students = []
 
     return render_template("dashboard.html", students=students)
+
+
 # ==========================
 # Logout
 # ==========================
