@@ -220,7 +220,7 @@ def dashboard():
 def logout():
     session.clear()
     return redirect(url_for('login'))
-
+    app=app
 
 # ==========================
 # Run App
