@@ -125,7 +125,6 @@ input:focus{
     padding-right:45px;
 }
 
-/* FIX 1: toggle button styling */
 .toggle-password{
     position:absolute;
     right:12px;
@@ -136,16 +135,10 @@ input:focus{
     cursor:pointer;
     font-size:18px;
     color:#555;
-    transition:transform 0.2s ease;
     line-height:1;
     padding:0;
 }
 
-.toggle-password:hover{
-    transform:translateY(-50%) scale(1.15);
-}
-
-/* FIX 2: login button loading state */
 .login-btn{
     width:100%;
     padding:13px;
@@ -157,33 +150,15 @@ input:focus{
     cursor:pointer;
     transition:0.3s;
     margin-top:5px;
-    position:relative;
-    overflow:hidden;
 }
 
-.login-btn::before{
-    content:'';
-    position:absolute;
-    top:0; left:-75%;
-    width:50%; height:100%;
-    background:linear-gradient(120deg,transparent,rgba(255,255,255,0.2),transparent);
-    transform:skewX(-20deg);
-    transition:left 0.6s ease;
-}
-
-.login-btn:hover:not(:disabled){
+.login-btn:hover{
     background:#1a252f;
-    transform:translateY(-2px);
-}
-
-.login-btn:hover::before{
-    left:125%;
 }
 
 .login-btn:disabled{
     opacity:0.75;
     cursor:not-allowed;
-    transform:none;
 }
 
 .links{
@@ -192,7 +167,9 @@ input:focus{
     font-size:14px;
 }
 
-.links p{ margin:8px 0; }
+.links p{
+    margin:8px 0;
+}
 
 .links a{
     text-decoration:none;
@@ -200,11 +177,25 @@ input:focus{
     font-weight:bold;
 }
 
-.links a:hover{ color:#1f618d; }
+.links a:hover{
+    color:#1f618d;
+}
+
+.field-error{
+    color:#c0392b;
+    font-size:13px;
+    margin-top:5px;
+    min-height:16px;
+}
 
 @media(max-width:480px){
-    .login-box{ width:90%; padding:30px 22px; }
-    h2{ font-size:24px; }
+    .login-box{
+        width:90%;
+        padding:30px 22px;
+    }
+    h2{
+        font-size:24px;
+    }
 }
 </style>
 </head>
@@ -224,20 +215,20 @@ input:focus{
 
     <form action="/" method="POST" id="loginForm">
         <div class="input-group">
-            <label>Email Address</label>
-            <input type="email" name="email" placeholder="Enter your email" required>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            <div class="field-error" id="emailError"></div>
         </div>
 
         <div class="input-group">
-            <label>Password</label>
+            <label for="password">Password</label>
             <div class="password-wrapper">
-                <input type="password" name="password" id="password" placeholder="Enter your password" required>
-                <!-- FIX 1: icon changes between 👁 and 🙈 based on state -->
-                <button type="button" class="toggle-password" id="toggleBtn" onclick="togglePassword()">👁</button>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                <button type="button" class="toggle-password" id="toggleBtn">👁</button>
             </div>
+            <div class="field-error" id="passwordError"></div>
         </div>
 
-        <!-- FIX 2: button shows "Logging in..." and disables on submit -->
         <button type="submit" class="login-btn" id="loginBtn">Login</button>
     </form>
 
@@ -247,27 +238,6 @@ input:focus{
     </div>
 </div>
 
-<script>
-/* FIX 1 — Toggle password visibility and switch icon */
-function togglePassword(){
-    const input = document.getElementById("password");
-    const btn   = document.getElementById("toggleBtn");
-    if(input.type === "password"){
-        input.type = "text";
-        btn.textContent = "🙈";  /* changes to hide icon */
-    } else {
-        input.type = "password";
-        btn.textContent = "👁";  /* changes back to show icon */
-    }
-}
-
-/* FIX 2 — Disable button and show loading text on submit */
-document.getElementById("loginForm").addEventListener("submit", function(){
-    const btn = document.getElementById("loginBtn");
-    btn.disabled = true;
-    btn.textContent = "Logging in...";
-});
-</script>
-
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
 </body>
 </html>

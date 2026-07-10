@@ -3,10 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+    <title>Application Dashboard</title>
     <style>
+        *{
+            box-sizing:border-box;
+        }
+
         body{
-            font-family:Arial,sans-serif;
+            font-family:Arial, sans-serif;
             background:#f4f6f9;
             margin:0;
             padding:0;
@@ -22,109 +26,197 @@
             text-decoration:none;
             margin:15px;
             font-weight:bold;
+            position:relative;
+            padding-bottom:4px;
+            transition:0.3s;
+        }
+
+        nav a::after{
+            content:'';
+            position:absolute;
+            left:0;
+            bottom:0;
+            width:0;
+            height:2px;
+            background:#f1c40f;
+            transition:width .3s ease;
+        }
+
+        nav a:hover{
+            color:#f1c40f;
+        }
+
+        nav a:hover::after{
+            width:100%;
         }
 
         .container{
-            width:90%;
+            width:95%;
+            max-width:1200px;
             margin:30px auto;
             background:white;
-            padding:30px;
+            padding:25px;
             border-radius:10px;
-            box-shadow:0 0 10px rgba(0,0,0,0.2);
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
         }
 
         h2{
             text-align:center;
             color:#2c3e50;
-            margin-bottom:20px;
+            margin-bottom:25px;
+        }
+
+        .table-wrapper{
+            overflow-x:auto;
         }
 
         table{
             width:100%;
             border-collapse:collapse;
+            margin-top:10px;
         }
 
-        table, th, td{
-            border:1px solid #ccc;
+        th, td{
+            border:1px solid #ddd;
+            padding:12px;
+            text-align:center;
+            font-size:14px;
         }
 
         th{
             background:#3498db;
             color:white;
-            padding:12px;
         }
 
-        td{
-            padding:12px;
-            text-align:center;
+        tr:nth-child(even){
+            background:#f9f9f9;
+        }
+
+        tr:hover{
+            background:#eef6fc;
         }
 
         .pending{
-            color:orange;
+            color:#e67e22;
             font-weight:bold;
         }
 
         .approved{
-            color:green;
+            color:#27ae60;
             font-weight:bold;
         }
 
         .rejected{
-            color:red;
+            color:#e74c3c;
             font-weight:bold;
+        }
+
+        .no-data{
+            text-align:center;
+            color:#777;
+            font-size:18px;
+            padding:30px 0;
+        }
+
+        .top-note{
+            text-align:center;
+            margin-bottom:15px;
+            color:#555;
+            font-size:15px;
+        }
+
+        @media(max-width:768px){
+            .container{
+                width:95%;
+                padding:15px;
+            }
+
+            th, td{
+                font-size:12px;
+                padding:8px;
+            }
+
+            nav{
+                text-align:center;
+            }
+
+            nav a{
+                display:inline-block;
+                margin:8px;
+            }
         }
     </style>
 </head>
 <body>
 
-<nav>
-    <a href="/home">Home</a>
-    <a href="/scholarships">Scholarships</a>
-    <a href="/apply">Apply</a>
-    <a href="/dashboard">Dashboard</a>
-    <a href="/contact">Contact</a>
-    <a href="/logout">Logout</a>
-</nav>
+    <nav>
+        <a href="/home">Home</a>
+        <a href="/scholarships">Scholarships</a>
+        <a href="/apply">Apply</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/contact">Contact</a>
+        <a href="/logout">Logout</a>
+    </nav>
 
-<div class="container">
-    <h2>Application Dashboard</h2>
+    <div class="container">
+        <h2>Application Dashboard</h2>
+        <p class="top-note">Here you can view submitted scholarship applications.</p>
 
-    {% if students %}
-    <table>
-        <tr>
-            <th>ID</th>
-            <th>Full Name</th>
-            <th>Register No</th>
-            <th>Email</th>
-            <th>Scholarship</th>
-            <th>Status</th>
-        </tr>
-
-        {% for student in students %}
-        <tr>
-            <td>{{ student.id }}</td>
-            <td>{{ student.fullname }}</td>
-            <td>{{ student.regno }}</td>
-            <td>{{ student.email }}</td>
-            <td>{{ student.scholarship }}</td>
-            <td>
-                {% if student.status == 'Pending' %}
-                    <span class="pending">{{ student.status }}</span>
-                {% elif student.status == 'Approved' %}
-                    <span class="approved">{{ student.status }}</span>
-                {% elif student.status == 'Rejected' %}
-                    <span class="rejected">{{ student.status }}</span>
-                {% else %}
-                    {{ student.status }}
-                {% endif %}
-            </td>
-        </tr>
-        {% endfor %}
-    </table>
-    {% else %}
-        <p style="text-align:center;">No applications found.</p>
-    {% endif %}
-</div>
+        {% if students and students|length > 0 %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Register No</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>College</th>
+                        <th>Department</th>
+                        <th>Year</th>
+                        <th>CGPA</th>
+                        <th>Income</th>
+                        <th>Scholarship</th>
+                        <th>Essay</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.id }}</td>
+                        <td>{{ student.fullname }}</td>
+                        <td>{{ student.regno }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.phone }}</td>
+                        <td>{{ student.college }}</td>
+                        <td>{{ student.department }}</td>
+                        <td>{{ student.year }}</td>
+                        <td>{{ student.cgpa }}</td>
+                        <td>{{ student.income }}</td>
+                        <td>{{ student.scholarship }}</td>
+                        <td>{{ student.essay }}</td>
+                        <td>
+                            {% if student.status == 'Pending' %}
+                                <span class="pending">{{ student.status }}</span>
+                            {% elif student.status == 'Approved' %}
+                                <span class="approved">{{ student.status }}</span>
+                            {% elif student.status == 'Rejected' %}
+                                <span class="rejected">{{ student.status }}</span>
+                            {% else %}
+                                {{ student.status }}
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="no-data">No applications submitted yet.</p>
+        {% endif %}
+    </div>
 
 </body>
 </html>

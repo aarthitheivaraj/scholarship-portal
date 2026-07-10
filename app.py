@@ -3,6 +3,9 @@ from flask import Flask, render_template, request, redirect, url_for, session
 app = Flask(__name__)
 app.secret_key = "scholarship_secret_key"
 
+# Temporary list to store applications
+students_data = []
+
 
 # ==========================
 # Login Page
@@ -13,7 +16,7 @@ def login():
         email = request.form['email']
         password = request.form['password']
 
-        # Temporary dummy login for Vercel
+        # Temporary dummy login
         user = {
             "email": email,
             "fullname": "Aarthi"
@@ -99,17 +102,23 @@ def apply():
         return redirect(url_for('login'))
 
     if request.method == 'POST':
-        fullname = request.form['fullname']
-        regno = request.form['regno']
-        email = request.form['email']
-        phone = request.form['phone']
-        college = request.form['college']
-        department = request.form['department']
-        year = request.form['year']
-        cgpa = request.form['cgpa']
-        income = request.form['income']
-        scholarship = request.form['scholarship']
-        essay = request.form['essay']
+        student = {
+            "id": len(students_data) + 1,
+            "fullname": request.form['fullname'],
+            "regno": request.form['regno'],
+            "email": request.form['email'],
+            "phone": request.form['phone'],
+            "college": request.form['college'],
+            "department": request.form['department'],
+            "year": request.form['year'],
+            "cgpa": request.form['cgpa'],
+            "income": request.form['income'],
+            "scholarship": request.form['scholarship'],
+            "essay": request.form['essay'],
+            "status": "Pending"
+        }
+
+        students_data.append(student)
 
         return render_template("success.html")
 
@@ -124,8 +133,7 @@ def dashboard():
     if 'user_email' not in session:
         return redirect(url_for('login'))
 
-    students = []
-    return render_template("dashboard.html", students=students)
+    return render_template("dashboard.html", students=students_data)
 
 
 # ==========================
@@ -136,9 +144,6 @@ def logout():
     session.clear()
     return redirect(url_for('login'))
 
-
-# This is required for Vercel
-app = app
 
 if __name__ == '__main__':
     app.run(debug=True)

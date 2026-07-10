@@ -17,10 +17,6 @@ body{
     flex-direction:column;
 }
 
-@media (prefers-reduced-motion: reduce){
-    *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
-}
-
 nav{
     background:#2c3e50;
     padding:15px;
@@ -76,7 +72,7 @@ h1{
     font-weight:bold;
 }
 
-/* ===== PROGRESS STEPPER ===== */
+/* Stepper */
 .stepper{
     display:flex;
     justify-content:space-between;
@@ -138,7 +134,7 @@ h1{
     font-weight:bold;
 }
 
-/* ===== FORM SECTIONS ===== */
+/* Sections */
 .form-section{
     display:none;
     animation:fadeIn 0.4s ease;
@@ -173,11 +169,7 @@ textarea:focus{
     box-shadow:0 0 0 3px rgba(52,152,219,0.15);
 }
 
-/* ===== FILE UPLOAD ===== */
-.file-row{
-    margin-top:5px;
-}
-
+/* File upload */
 .file-label{
     display:flex;
     align-items:center;
@@ -188,6 +180,7 @@ textarea:focus{
     padding:12px 14px;
     cursor:pointer;
     transition:border-color 0.25s ease, background 0.25s ease;
+    margin-top:5px;
 }
 
 .file-label:hover{
@@ -209,7 +202,6 @@ textarea:focus{
     font-weight:bold;
 }
 
-/* ===== CHAR COUNTER ===== */
 .char-count{
     text-align:right;
     font-size:12px;
@@ -217,7 +209,7 @@ textarea:focus{
     margin-top:4px;
 }
 
-/* ===== BUTTONS ===== */
+/* Buttons */
 .btn-row{
     display:flex;
     gap:10px;
@@ -249,13 +241,11 @@ button.secondary{
 
 button.secondary:hover{
     background:#f4f6f9;
-    transform:scale(1.02);
 }
 
 button:disabled{
     opacity:0.7;
     cursor:not-allowed;
-    transform:none !important;
 }
 
 footer{
@@ -279,14 +269,6 @@ footer{
     from{ opacity:0; transform:translateY(15px); }
     to{ opacity:1; transform:translateY(0); }
 }
-
-body{
-    animation:fadeIn 0.6s ease-in-out;
-}
-
-html{
-    scroll-behavior:smooth;
-}
 </style>
 </head>
 
@@ -297,183 +279,120 @@ html{
     <a href="/apply">Apply</a>
     <a href="/dashboard">Dashboard</a>
     <a href="/contact">Contact</a>
-<a href="/logout" class="logout-btn">Logout</a>
+    <a href="/logout">Logout</a>
 </nav>
 
 <div class="container">
+    <h1>Scholarship Application Form</h1>
+    <p class="note">* Indicates mandatory fields</p>
 
-<h1>Scholarship Application Form</h1>
-
-<p class="note">* Indicates mandatory fields</p>
-
-<div class="stepper">
-    <div class="step active" data-step="1">
-        <div class="step-circle">1</div>
-        <div class="step-label">Personal Info</div>
-    </div>
-    <div class="step" data-step="2">
-        <div class="step-circle">2</div>
-        <div class="step-label">Academic Info</div>
-    </div>
-    <div class="step" data-step="3">
-        <div class="step-circle">3</div>
-        <div class="step-label">Documents & Essay</div>
-    </div>
-</div>
-
-<form action="/apply" method="POST" enctype="multipart/form-data" id="applyForm">
-    <!-- STEP 1 -->
-    <div class="form-section active" data-section="1">
-        <label>Full Name *</label>
-        <input type="text" name="fullname" required>
-        <label>Register Number *</label>
-        <input type="text" name="regno" required>
-        <label>Email Address *</label>
-        <input type="email" name="email" required>
-
-        <label>Phone Number *</label>
-        <input type="tel" name="phone" required>
-        <div class="btn-row">
-            <button type="button" class="next-btn">Next</button>
+    <div class="stepper">
+        <div class="step active" data-step="1">
+            <div class="step-circle">1</div>
+            <div class="step-label">Personal Info</div>
+        </div>
+        <div class="step" data-step="2">
+            <div class="step-circle">2</div>
+            <div class="step-label">Academic Info</div>
+        </div>
+        <div class="step" data-step="3">
+            <div class="step-circle">3</div>
+            <div class="step-label">Documents & Essay</div>
         </div>
     </div>
 
-    <!-- STEP 2 -->
-    <div class="form-section" data-section="2">
-        <label>College Name *</label>
-        <input type="text" name="college" required>
+    <form action="/apply" method="POST" enctype="multipart/form-data" id="applyForm">
 
-        <label>Department *</label>
-        <input type="text" name="department" required>
-        <label>Year of Study *</label>
-       <select name="year" required>
-            <option value="">Select Year</option>
-            <option>1st Year</option>
-            <option>2nd Year</option>
-            <option>3rd Year</option>
-            <option>4th Year</option>
-        </select>
+        <!-- STEP 1 -->
+        <div class="form-section active" data-section="1">
+            <label for="fullname">Full Name *</label>
+            <input type="text" id="fullname" name="fullname" required>
 
-        <label>CGPA *</label>
-       <input type="number" name="cgpa" step="0.01" min="0" max="10" required>
-        <label>Family Income (Per Year) *</label>
-        <input type="number" name="income" required>
-        <label>Scholarship Type *</label>
-       <select name="scholarship" required>
-            <option value="">Select Scholarship</option>
-            <option>Merit Scholarship</option>
-            <option>Women in STEM Scholarship</option>
-            <option>Financial Aid Scholarship</option>
-            <option>Sports Scholarship</option>
-        </select>
+            <label for="regno">Register Number *</label>
+            <input type="text" id="regno" name="regno" required>
 
-        <div class="btn-row">
-            <button type="button" class="back-btn secondary">Back</button>
-            <button type="button" class="next-btn">Next</button>
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" maxlength="10" required>
+
+            <div class="btn-row">
+                <button type="button" class="next-btn">Next</button>
+            </div>
         </div>
-    </div>
 
-    <!-- STEP 3 -->
-    <div class="form-section" data-section="3">
-        <label>Upload Marksheet *</label>
-        <label class="file-label">
-            <span class="file-name" data-default="No file chosen">No file chosen</span>
-            <span style="color:#3498db;font-weight:bold;font-size:13px;">Choose File</span>
-              <input type="file" name="marksheet" required>
-      </label>
+        <!-- STEP 2 -->
+        <div class="form-section" data-section="2">
+            <label for="college">College Name *</label>
+            <input type="text" id="college" name="college" required>
 
-        <label>Upload Income Certificate *</label>
-        <label class="file-label">
-            <span class="file-name" data-default="No file chosen">No file chosen</span>
-            <span style="color:#3498db;font-weight:bold;font-size:13px;">Choose File</span>
-            <input type="file" name="income_certificate" required>
-        </label>
+            <label for="department">Department *</label>
+            <input type="text" id="department" name="department" required>
 
-        <label>Why do you deserve this scholarship?</label>
-        <textarea name="essay" rows="4" maxlength="500" placeholder="Write a short description..." id="essay"></textarea>
-        <div class="char-count"><span id="charCount">0</span>/500</div>
+            <label for="year">Year of Study *</label>
+            <select id="year" name="year" required>
+                <option value="">Select Year</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+            </select>
 
-        <div class="btn-row">
-            <button type="button" class="back-btn secondary">Back</button>
-            <button type="submit" id="submitBtn">Submit Application</button>
+            <label for="cgpa">CGPA *</label>
+            <input type="text" id="cgpa" name="cgpa" required>
+
+            <label for="income">Family Income (Per Year) *</label>
+            <input type="text" id="income" name="income" required>
+
+            <label for="scholarship">Scholarship Type *</label>
+            <select id="scholarship" name="scholarship" required>
+                <option value="">Select Scholarship</option>
+                <option>Merit Scholarship</option>
+                <option>Women in STEM Scholarship</option>
+                <option>Financial Aid Scholarship</option>
+                <option>Sports Scholarship</option>
+            </select>
+
+            <div class="btn-row">
+                <button type="button" class="back-btn secondary">Back</button>
+                <button type="button" class="next-btn">Next</button>
+            </div>
         </div>
-    </div>
 
-</form>
+        <!-- STEP 3 -->
+        <div class="form-section" data-section="3">
+            <label>Upload Marksheet *</label>
+            <label class="file-label">
+                <span class="file-name" data-default="No file chosen">No file chosen</span>
+                <span style="color:#3498db;font-weight:bold;font-size:13px;">Choose File</span>
+                <input type="file" name="marksheet" required>
+            </label>
 
+            <label>Upload Income Certificate *</label>
+            <label class="file-label">
+                <span class="file-name" data-default="No file chosen">No file chosen</span>
+                <span style="color:#3498db;font-weight:bold;font-size:13px;">Choose File</span>
+                <input type="file" name="income_certificate" required>
+            </label>
+
+            <label for="essay">Why do you deserve this scholarship?</label>
+            <textarea id="essay" name="essay" rows="4" maxlength="500" placeholder="Write a short description..."></textarea>
+            <div class="char-count"><span id="charCount">0</span>/500</div>
+
+            <div class="btn-row">
+                <button type="button" class="back-btn secondary">Back</button>
+                <button type="submit" id="submitBtn">Submit Application</button>
+            </div>
+        </div>
+
+    </form>
 </div>
 
 <footer>
 © 2026 Scholarship Portal | Empowering Education
 </footer>
 
-<script>
-/* ===== STEP NAVIGATION ===== */
-const sections = document.querySelectorAll('.form-section');
-const steps = document.querySelectorAll('.step');
-let currentStep = 1;
-
-function goToStep(stepNum){
-    sections.forEach(s => s.classList.toggle('active', Number(s.dataset.section) === stepNum));
-    steps.forEach(s => {
-        const n = Number(s.dataset.step);
-        s.classList.toggle('active', n === stepNum);
-        s.classList.toggle('done', n < stepNum);
-    });
-    currentStep = stepNum;
-    document.querySelector('.container').scrollIntoView({behavior:'smooth'});
-}
-
-document.querySelectorAll('.next-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const activeSection = document.querySelector('.form-section.active');
-        const requiredFields = activeSection.querySelectorAll('[required]');
-        for(const field of requiredFields){
-            if(!field.checkValidity()){
-                field.reportValidity();
-                return;
-            }
-        }
-        goToStep(currentStep + 1);
-    });
-});
-
-document.querySelectorAll('.back-btn').forEach(btn => {
-    btn.addEventListener('click', () => goToStep(currentStep - 1));
-});
-
-/* ===== FILE NAME DISPLAY ===== */
-document.querySelectorAll('input[type="file"]').forEach(input => {
-    input.addEventListener('change', () => {
-        const nameSpan = input.previousElementSibling.previousElementSibling;
-        if(input.files.length > 0){
-            nameSpan.textContent = input.files[0].name;
-            nameSpan.classList.add('chosen');
-        } else {
-            nameSpan.textContent = nameSpan.dataset.default;
-            nameSpan.classList.remove('chosen');
-        }
-    });
-});
-
-/* ===== CHARACTER COUNTER ===== */
-const essay = document.getElementById('essay');
-const charCount = document.getElementById('charCount');
-essay.addEventListener('input', () => {
-    charCount.textContent = essay.value.length;
-});
-
-/* ===== SUBMIT HANDLING =====
-   Redirects to your existing success.html page after the real
-   POST completes. Replace the fetch logic with your Flask form
-   submission once the backend route is ready. */
-
-document.getElementById('applyForm').addEventListener('submit', function(){
-    const submitBtn = document.getElementById('submitBtn');
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Submitting...';
-});
-</script>
-
+<script src="{{ url_for('static', filename='js/apply.js') }}"></script>
 </body>
 </html>
